@@ -30,6 +30,7 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/Trigary/triconfig"
+Documentation = "https://trigary.github.io/triconfig/api"
 
 [dependency-groups]
 dev = [

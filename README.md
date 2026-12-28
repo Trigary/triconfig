@@ -5,6 +5,8 @@
 You probably don't need it 90% of the time. But once your setup grows beyond a single config file location,
 or you want to support placeholders, this library can save you a lot of time. Every feature is **opt-in**.
 
+**API reference:** [trigary.github.io/triconfig/api](https://trigary.github.io/triconfig/api)
+
 ## Highlights
 
 - **Config import & merging:** Compose multiple config files and control how they merge with declarative
