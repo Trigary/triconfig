@@ -77,6 +77,17 @@ repos:
         pass_filenames: false
         priority: 100
 
+  # Documentation
+  - repo: local
+    hooks:
+      - id: docs
+        name: docs build
+        entry: uv run --locked --group docs sphinx-build -W --keep-going -b html docs docs/_build/html
+        language: system
+        types_or: [python, pyproject, uv-lock, markdown, yaml]
+        pass_filenames: false
+        priority: 100
+
   # Shell
   - repo: https://github.com/koalaman/shellcheck-precommit
     rev: fa7775332effdcc0cc63c567b64307237ac8f875  # frozen: v0.12.0

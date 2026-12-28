@@ -5,9 +5,11 @@ with setup requirements document them below.
 
 ## Root
 
-Files: [`root.py`](root.py) and [`root.yaml`](root.yaml).
+Files: [`root.py`](https://github.com/Trigary/triconfig/blob/main/examples/root.py) and
+[`root.yaml`](https://github.com/Trigary/triconfig/blob/main/examples/root.yaml).
 
-Mirrors the usage example from [`../README.md`](../README.md). Set `SERVICE_API_TOKEN` before running:
+Mirrors the usage example from [`../README.md`](https://github.com/Trigary/triconfig/blob/main/README.md). Set
+`SERVICE_API_TOKEN` before running:
 
 ```bash
 SERVICE_API_TOKEN=my-secret-token uv run python examples/root.py
@@ -15,7 +17,8 @@ SERVICE_API_TOKEN=my-secret-token uv run python examples/root.py
 
 ## Scoped
 
-Files: [`scoped.py`](scoped.py) and [`scoped.yaml`](scoped.yaml).
+Files: [`scoped.py`](https://github.com/Trigary/triconfig/blob/main/examples/scoped.py) and
+[`scoped.yaml`](https://github.com/Trigary/triconfig/blob/main/examples/scoped.yaml).
 
 Showcases scoped variables: the `HOST`/`PORT` scope is declared on the `services` field and inherited by every
 service's URL placeholders, with `ScopedValueResolver` computing hosts from the root domain and service name.
@@ -26,8 +29,10 @@ uv run python examples/scoped.py
 
 ## Imports
 
-Files: [`import.py`](import.py), [`import-main.json`](import-main.json), [`import-x.json`](import-x.json), and
-[`import-base.json`](import-base.json).
+Files: [`import.py`](https://github.com/Trigary/triconfig/blob/main/examples/import.py),
+[`import-main.json`](https://github.com/Trigary/triconfig/blob/main/examples/import-main.json),
+[`import-x.json`](https://github.com/Trigary/triconfig/blob/main/examples/import-x.json), and
+[`import-base.json`](https://github.com/Trigary/triconfig/blob/main/examples/import-base.json).
 
 Showcases relative and transitive imports:
 
@@ -61,8 +66,10 @@ Output:
 
 ## Advanced
 
-Files: [`advanced.py`](advanced.py), [`advanced.json`](advanced.json), [`advanced-db-name.txt`](advanced-db-name.txt), and
-[`advanced-token.txt`](advanced-token.txt).
+Files: [`advanced.py`](https://github.com/Trigary/triconfig/blob/main/examples/advanced.py),
+[`advanced.json`](https://github.com/Trigary/triconfig/blob/main/examples/advanced.json),
+[`advanced-db-name.txt`](https://github.com/Trigary/triconfig/blob/main/examples/advanced-db-name.txt), and
+[`advanced-token.txt`](https://github.com/Trigary/triconfig/blob/main/examples/advanced-token.txt).
 
 Showcases the main features together:
 

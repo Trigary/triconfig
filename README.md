@@ -146,7 +146,16 @@ uv run prek install          # install the git pre-commit hook
 ```
 
 Running all hooks is the only required check; they cover formatting, static analysis, type checking,
-config validation, and tests. The same checks run in CI.
+config validation, tests, and documentation builds. The same checks run in CI.
+
+### Documentation
+
+The documentation is built with [Sphinx](https://www.sphinx-doc.org/). To render and preview it locally:
+
+```bash
+uv run --locked --group docs sphinx-build -W -b html docs docs/_build/html
+python3 -m http.server 8000 --directory docs/_build/html
+```
 
 ### Updating dependencies
 
