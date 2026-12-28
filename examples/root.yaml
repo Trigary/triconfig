@@ -1,0 +1,18 @@
+api_token: '${API_TOKEN}'
+jobs:
+  - name: cleanup
+    command: './cleanup.sh --region ${REGION}'
+  - name: publish
+    command: './publish.sh --region ${REGION}'
+    timeout_seconds: 120
+
+defaults:  # Default values for jobs
+  timeout_seconds: 60
+
+variables:  # User-defined variables
+  REGION:
+    text: eu-west-1  # Variable value from hardcoded text
+  API_TOKEN:
+    env: SERVICE_API_TOKEN  # Variable value from environmental variable
+
+imports: []  # Optional: import other config files and merge them into this one

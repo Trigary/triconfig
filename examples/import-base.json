@@ -1,0 +1,13 @@
+{
+  "name": "base",
+  "entries": [
+    {
+      "name": "base",
+      "order": 10
+    },
+    {
+      "name": "shared",
+      "order": 20
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "imports": [
+    "import-base.json"
+  ],
+  "name": "x",
+  "entries": [
+    {
+      "name": "shared",
+      "order": 21
+    },
+    {
+      "name": "x",
+      "order": 30
+    }
+  ]
+}

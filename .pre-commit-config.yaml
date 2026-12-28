@@ -1,0 +1,109 @@
+# Hooks that run all formatting, static code analysis and tests.
+# Running these hooks is always enough, no additional manual checks are required.
+
+# Ordering of hooks:
+# - File-modifying hooks run first, in declaration order (no explicit priority)
+#   Example: code formatter
+# - Read-only hooks run in parallel, all with priority 100
+#   Example: type checker, tests
+# - Hooks are grouped by target file type within both file-modifying and read-only hooks
+
+repos:
+
+  # General
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  # Python
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339  # frozen: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [ --fix ]
+        types_or: [ python, pyi, pyproject ]
+      - id: ruff-format
+        types_or: [ python, pyi, pyproject, markdown ]
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: f9a43c7988c5e69c3889462b567eafc3524a8f23  # frozen: v1.5.0
+    hooks:
+      - id: ty
+
+  # Config files
+  - repo: local
+    hooks:
+      - id: format-json
+        name: format json
+        entry: bash -ec 'for f; do jq . "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done' --
+        language: system
+        files: ^.*\.json$
+
+  ########################################
+  # ONLY READ-ONLY HOOKS BELOW THIS LINE #
+  ########################################
+
+  # General
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        priority: 100
+      - id: check-case-conflict
+        priority: 100
+      - id: check-illegal-windows-names
+        priority: 100
+      - id: check-merge-conflict
+        priority: 100
+      - id: check-symlinks
+        priority: 100
+      - id: check-vcs-permalinks
+        priority: 100
+      - id: destroyed-symlinks
+        priority: 100
+      - id: mixed-line-ending
+        args: [--fix=no]
+        priority: 100
+
+  # Python
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: uv run pytest -q --color=no --tb=short
+        language: system
+        types_or: [python, pyproject, uv-lock]
+        pass_filenames: false
+        priority: 100
+
+  # Shell
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: fa7775332effdcc0cc63c567b64307237ac8f875  # frozen: v0.12.0
+    hooks:
+      - id: shellcheck
+        priority: 100
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-executables-have-shebangs
+        priority: 100
+      - id: check-shebang-scripts-are-executable
+        priority: 100
+
+  # Config files
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-toml
+        priority: 100
+      - id: check-yaml
+        priority: 100
+  - repo: local
+    hooks:
+      - id: validate-json
+        name: validate json/jsonc
+        entry: uv run python -c 'import json5, sys; [json5.loads(open(f, encoding="utf-8").read()) for f in sys.argv[1:]]'
+        language: system
+        files: \.(json|jsonc)$
+        priority: 100

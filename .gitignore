@@ -1,0 +1,15 @@
+# IDE files
+.idea/
+.vscode/
+
+# Python environments
+.venv/
+
+# Caches, temporary/generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/

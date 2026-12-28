@@ -1,0 +1,54 @@
+[project]
+name = "triconfig"
+version = "0.1.0"
+description = "Library for building declarative, pydantic-based configurations."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Trigary", email = "16213127+Trigary@users.noreply.github.com" },
+]
+keywords = ["config", "configuration", "declarative", "pydantic", "settings"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+requires-python = ">=3.14"
+dependencies = [
+    "annotated-types>=0.8",
+    "frozendict>=2.5",
+    "json5>=0.17",
+    "keyring>=25.7",
+    "pydantic>=2.14",
+    "pydantic-core>=2.50.5",
+    "pyyaml>=6.0.5",
+    "watchfiles>=1.3",
+]
+
+[project.urls]
+Repository = "https://github.com/Trigary/triconfig"
+
+[dependency-groups]
+dev = [
+    "prek>=0.6",
+    "pytest>=9.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint.per-file-ignores]
+# __init__.py files re-export public symbols
+"__init__.py" = ["F401"]

@@ -1,0 +1,9 @@
+domain: example.com  # Parent domain used to build each service HOST
+services:  # HOST and PORT scope applies to each service's URL placeholders
+  - name: api
+    port: 8080
+    health: 'https://${HOST}:${PORT}/api/health'  # HOST is computed as api.example.com
+  - name: worker
+    port: 9090
+    health: 'https://${HOST}:${PORT}/api/v2/health'  # HOST is computed as worker.example.com
+    metrics: 'https://${HOST}:${PORT}/api/v2/worker-metrics'

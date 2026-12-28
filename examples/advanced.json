@@ -1,0 +1,51 @@
+{
+  "variables": {
+    "DB_USER": {
+      "text": "analytics"
+    },
+    "DB_PASSWORD": {
+      "keyring-service": "triconfig-example",
+      "keyring-user": "advanced"
+    },
+    "DB_SCHEMA": {
+      "env": "TRICONFIG_EXAMPLE_DB_SCHEMA"
+    },
+    "DB_NAME": {
+      "file": "examples/advanced-db-name.txt"
+    }
+  },
+  "defaults": {
+    "timeout-seconds": 30,
+    "connection-url": "postgresql://${DB_USER}:${DB_PASSWORD}@${HOST}:5432/${DB_NAME}?schema=${DB_SCHEMA}"
+  },
+  "environment": "production",
+  "domain": "example.com",
+  "administrators": [
+    "platform",
+    "dba"
+  ],
+  "labels": {
+    "owner": "platform",
+    "tier": "backend"
+  },
+  "databases": [
+    {
+      "type": "primary",
+      "name": "db-p1",
+      "timeout-seconds": 10
+    },
+    {
+      "type": "secondary",
+      "name": "db-r1",
+      "priority": 10
+    },
+    {
+      "type": "secondary",
+      "name": "db-r2",
+      "priority": 20
+    }
+  ],
+  "credentials": {
+    "admin-token-file": "examples/advanced-token.txt"
+  }
+}
