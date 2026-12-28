@@ -92,11 +92,12 @@ print([(job.name, job.timeout_seconds, job.retries) for job in config.jobs])  # 
 
 ## Additional examples
 
-See [`examples/`](examples/README.md) for more complicated examples.
+See [`examples/`](examples/README.md) for more complicated examples, such as how application-computed values can be used to
+resolve placeholders via the `ScopedVar` annotation.
 
 ## List of features
 
-Make sure to read the documentation of each feature for more information.
+Make sure to read the [documentation](https://trigary.github.io/triconfig/api) of each feature for more information.
 Only a small, incomplete summary is included below for each feature.
 
 ### Basic types
