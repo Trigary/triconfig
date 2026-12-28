@@ -11,7 +11,8 @@ from triconfig.main.basic import ConfigBase, ConfigRootMixin
 
 class ImportsMixin(ConfigRootMixin, ConfigBase):
     """
-    Adds an :attr:`imports` field; :func:`load_config` resolves the referenced files relative to the importing config.
+    Adds an :attr:`imports` field; :func:`~triconfig.main.load_config` resolves the referenced files relative to the
+    importing config.
 
     Imported configs are merged first in listed order (later imports override earlier ones). The importing config is
     then merged last as the override; merge annotations control how fields combine.

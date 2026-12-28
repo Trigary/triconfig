@@ -134,7 +134,7 @@ Only a small, incomplete summary is included below for each feature.
 ### Initial setup
 
 1. Install [uv](https://docs.astral.sh/uv/).
-2. Install the runtime and development dependencies: `uv sync --locked`
+2. Install the runtime and development dependencies: `uv sync --locked --all-groups`
 
 ### Pre-commit hooks
 

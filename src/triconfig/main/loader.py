@@ -1,7 +1,7 @@
 """
 Configuration loading logic, including import handling.
 Works with root-level pydantic models (see :class:`ConfigRoot`).
-They may mix in :class:`ImportsMixin` to reference further configuration files.
+They may mix in :class:`~triconfig.mixin.ImportsMixin` to reference further configuration files.
 """
 
 import logging
@@ -23,10 +23,13 @@ _logger = logging.getLogger(__name__)
 
 
 class ConfigCycleError(ConfigError):
-    """Raised when configuration imports form a cycle; :attr:`chain` lists the traversed paths."""
+    """Raised when configuration imports form a cycle; :attr:`chain` tuple contains the traversed paths."""
+
+    chain: tuple[Path, ...]
+    """The traversed paths, starting and ending with the repeated path."""
 
     def __init__(self, chain: Sequence[Path]) -> None:
-        self.chain: list[Path] = list(chain)
+        self.chain = tuple(chain)
         rendered = " -> ".join(str(p) for p in self.chain)
         super().__init__(f"import cycle detected: {rendered}")
 
@@ -47,7 +50,7 @@ def load_config[M: ConfigRoot](root_type: type[M], config_paths: Sequence[Path])
     Load, merge and validate configs from the given file paths and return a :class:`LoadedConfig` containing the
     *root_type* instance and loaded paths.
 
-    - If the root model extends :class:`ImportsMixin`, then the referenced configuration files
+    - If the root model extends :class:`~triconfig.mixin.ImportsMixin`, then the referenced configuration files
       will also be resolved (relative to the importing file's directory) and merged.
     - Files listed later override earlier ones (same semantics as with importing).
     - The features of the various mixins are applied.

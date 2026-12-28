@@ -33,7 +33,7 @@ class DefaultVal:
         Annotates a field to resolve its value from an (absolute) dotted path when unset.
         It is not possible to index into containers. The referenced field mustn't be
         annotated with :class:`DefaultVal` itself. Invalid paths raise
-        :class:`ConfigDefaultError`.
+        :class:`~triconfig.mixin.ConfigDefaultError`.
         """
 
         path: str

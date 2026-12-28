@@ -15,9 +15,9 @@ class EnvOverridesMixin(ConfigRootMixin, BaseModel):
     Root mixin enabling environment-variable overrides.
 
     Without this mixin, no environment-variable overrides are applied. Fields are overridable when annotated with
-    :class:`EnvOverrideAllowed`, or by default when :attr:`env_override_all` is true; ``EnvOverrideAllowed(False)``
-    disables overrides for the annotated field and its descendants unless a descendant declares its own
-    :class:`EnvOverrideAllowed` annotation.
+    :class:`~triconfig.annotation.EnvOverrideAllowed`, or by default when :attr:`env_override_all` is true;
+    ``EnvOverrideAllowed(False)`` disables overrides for the annotated field and its descendants unless a descendant
+    declares its own :class:`~triconfig.annotation.EnvOverrideAllowed` annotation.
 
     Environment variable names combine nested field names and ``alias``/``validation_alias`` values using
     :attr:`env_prefix` and :attr:`env_delimiter`, uppercased.
@@ -36,7 +36,9 @@ class EnvOverridesMixin(ConfigRootMixin, BaseModel):
     """Delimiter inserted between nested path segments in environment variable names."""
 
     env_override_all: ClassVar[bool] = False
-    """Whether fields without :class:`EnvOverrideAllowed` annotations are env-overridable by default."""
+    """
+    Whether fields without :class:`~triconfig.annotation.EnvOverrideAllowed` annotations are env-overridable by default.
+    """
 
     @classmethod
     def get_mixin_resolving_priority(cls) -> int:

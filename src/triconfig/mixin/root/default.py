@@ -14,7 +14,7 @@ class ConfigDefaultError(ConfigError):
 
 class DefaultsMixin(ConfigRootMixin):
     """
-    Resolves :class:`DefaultVal` annotations in loaded configs.
+    Resolves :class:`~triconfig.annotation.DefaultVal` annotations in loaded configs.
 
     .. code-block:: python
 

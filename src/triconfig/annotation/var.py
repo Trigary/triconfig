@@ -20,7 +20,7 @@ class SupportsVar:
     """
     Marker and validator for ``${var}`` placeholders in a string.
     Escaped ``$$`` sequences are replaced with a literal ``$`` when substitution runs.
-    Consider using types such as :data:`StrPWithVar` instead of this annotation.
+    Consider using types such as :data:`~triconfig.typedef.StrPWithVar` instead of this annotation.
     """
 
     def __init__(self) -> None:
@@ -53,7 +53,7 @@ class SupportsVar:
     def substitute(cls, value: str, variables: Callable[[str], str]) -> str:
         """Replace ``$$`` escapes with a literal ``$`` and ``${name}`` placeholders with their variable values.
 
-        Raises :class:`ConfigError` if *value* contains invalid placeholder syntax.
+        Raises :class:`~triconfig.main.ConfigError` if *value* contains invalid placeholder syntax.
         """
         from triconfig.main.basic import ConfigError
 

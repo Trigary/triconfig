@@ -1,5 +1,5 @@
 """
-Root mixins and resolver interfaces for `${var}` placeholders and user-defined variables.
+Root mixins and resolver interfaces for ``${var}`` placeholders and user-defined variables.
 """
 
 import logging
@@ -31,10 +31,7 @@ class ScopedValueResolver[M: ConfigRoot = ConfigRoot](ABC):
 
     @abstractmethod
     def resolve(self, root: M, parent: BaseModel | None, current: BaseModel, var_name: str) -> str:
-        """
-        Return the value for *variable_name* in *current_model*, whose parent is *parent_model* and root is
-        *config_root*.
-        """
+        """Return the value for *var_name* in *current*, whose parent is *parent* and root is *root*."""
 
     def finish(self, config_root: M) -> None:
         """Release resolver resources after resolution completes or fails for *config_root*."""
@@ -53,13 +50,14 @@ class VariablesMixin(ConfigRootMixin, ConfigBase):
     Root mixin enabling ``${var}`` placeholder validation and scoped variable resolution.
     Use the :class:`UserVariablesMixin` instead if you also want to support user-defined variables.
 
-    Scoped variables are declared with :class:`ScopedVar` annotations. :attr:`scoped_value_resolver` may be ``None``
-    (declaration validation only) or a :class:`ScopedValueResolver` instance (resolution/substitution too).
-    If no resolver was specified, then strings can be substituted manually using
-    ``SupportsVar.substitute(value, "your-desired-value-here")``.
+    Scoped variables are declared with :class:`~triconfig.annotation.ScopedVar` annotations.
+    :attr:`scoped_value_resolver` may be ``None`` (declaration validation only) or a :class:`ScopedValueResolver`
+    instance (resolution/substitution too). If no resolver was specified, then strings can be substituted manually
+    using ``SupportsVar.substitute(value, "your-desired-value-here")``.
 
-    Validation means that ``${var}`` placeholders are identified in each :class:`SupportsVar`-annotated string
-    and an error is raised if a placeholder does not name a declared variable.
+    Validation means that ``${var}`` placeholders are identified in each
+    :class:`~triconfig.annotation.SupportsVar`-annotated string and an error is raised if a placeholder does not name
+    a declared variable.
 
     .. code-block:: python
 
@@ -68,7 +66,7 @@ class VariablesMixin(ConfigRootMixin, ConfigBase):
     """
 
     scoped_value_resolver: ClassVar[ScopedValueResolver[Any] | None] = None
-    """Resolver assigning values to variables declared with :class:`ScopedVar`."""
+    """Resolver assigning values to variables declared with :class:`~triconfig.annotation.ScopedVar`."""
 
     _placeholders_processed: bool = PrivateAttr(default=False)
 
@@ -102,13 +100,14 @@ class UserVariablesMixin(VariablesMixin):
     Root mixin adding a :attr:`user_variables` mapping (config alias ``variables``) and optional automatic substitution.
     Scoped variable resolution from :class:`VariablesMixin` remains available.
 
-    By default, ``${var}`` placeholders in :class:`SupportsVar`-annotated strings are replaced automatically on load.
-    Set ``substitute_user_variables = False`` to keep them as-is; resolved values are still available in
-    :attr:`user_variable_values`, and strings can be substituted manually using
+    By default, ``${var}`` placeholders in :class:`~triconfig.annotation.SupportsVar`-annotated strings are replaced
+    automatically on load. Set ``substitute_user_variables = False`` to keep them as-is; resolved values are still
+    available in :attr:`user_variable_values`, and strings can be substituted manually using
     ``SupportsVar.substitute(value, config.user_variable_values.__getitem__)``.
 
-    ``${var}`` placeholders are validated, meaning they are identified in each :class:`SupportsVar`-annotated string
-    and an error is raised if a placeholder does not name a declared user-defined or active scoped variable.
+    ``${var}`` placeholders are validated, meaning they are identified in each
+    :class:`~triconfig.annotation.SupportsVar`-annotated string and an error is raised if a placeholder does not name
+    a declared user-defined or active scoped variable.
 
     .. code-block:: python
 
@@ -121,8 +120,8 @@ class UserVariablesMixin(VariablesMixin):
 
     substitute_user_variables: ClassVar[bool] = True
     """
-    Whether to replace ``${var}`` placeholders in :class:`SupportsVar`-annotated strings using resolved user
-    variables on load.
+    Whether to replace ``${var}`` placeholders in :class:`~triconfig.annotation.SupportsVar`-annotated strings using
+    resolved user variables on load.
     """
 
     user_variables: Annotated[FrozenDict[VariableName, Variable], MergeDict()] = Field(
@@ -136,7 +135,9 @@ class UserVariablesMixin(VariablesMixin):
 
     @property
     def user_variable_values(self) -> Mapping[VariableName, str]:
-        """Resolved variable values attached by :func:`load_config`; empty for directly validated models."""
+        """
+        Resolved variable values attached by :func:`~triconfig.main.load_config`; empty for directly validated models.
+        """
         return self._user_variable_values if self._user_variable_values is not None else frozendict()
 
     @classmethod

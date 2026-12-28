@@ -30,7 +30,7 @@ class ConfigBase(BaseModel):
         self, next_serializer: SerializerFunctionWrapHandler, info: SerializationInfo
     ) -> dict[str, Any]:
         """
-        Serialized the model. Non-``None`` literal fields are included, as they are
+        Serialize the model. Non-``None`` literal fields are included, as they are
         usually required if the exported config is to be parsed (loaded) again.
         """
         from triconfig.impl.annotations import walk_annotation

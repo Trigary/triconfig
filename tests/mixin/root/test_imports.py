@@ -70,13 +70,12 @@ def test_import_cycles_and_missing_imports_are_reported(tmp_path: Path) -> None:
 
     with pytest.raises(ConfigCycleError) as exc_info:
         load_config(_Config, [first])
-    assert exc_info.value.chain == [first.resolve(), second.resolve(), first.resolve()]
+    assert exc_info.value.chain == (first.resolve(), second.resolve(), first.resolve())
     assert " -> " in str(exc_info.value)
 
     chain = (first.resolve(), second.resolve(), first.resolve())
     error = ConfigCycleError(chain)
-    assert error.chain == list(chain)
-    assert error.chain is not chain
+    assert error.chain == chain
 
     missing = _write(tmp_path, "missing-parent.jsonc", {"imports": ["does-not-exist.jsonc"]})
     with pytest.raises(ConfigError, match=r"does-not-exist\.jsonc"):
